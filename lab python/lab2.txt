@@ -1,0 +1,182 @@
+from aiogram import Bot, Dispatcher, F
+from aiogram.types import (
+    Message,
+    InlineKeyboardMarkup,
+    InlineKeyboardButton,
+    CallbackQuery
+)
+from aiogram.filters import Command
+import asyncio
+
+BOT_TOKEN = "8773769490:AAHqHWWv_KWiaYoye70Dg44NAR7L3BvuPpg"
+
+
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher()
+
+q1 = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [InlineKeyboardButton(text="leetcode", callback_data="q1_correct")],
+        [InlineKeyboardButton(text="codewars", callback_data="q1_wrong")],
+        [InlineKeyboardButton(text="stepik", callback_data="q1_wrong")]
+    ]
+)
+q2 = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [InlineKeyboardButton(text="Python", callback_data="q2_correct")],
+        [InlineKeyboardButton(text="HTML", callback_data="q2_wrong")],
+        [InlineKeyboardButton(text="С++", callback_data="q2_wrong")]
+    ]
+)
+
+q3 = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [InlineKeyboardButton(text="Память освобождается при завершении функции", callback_data="q3_wrong")],
+        [InlineKeyboardButton(text="Выделенная память не освобождается и становится недоступной для повторного использования", callback_data="q3_correct")],
+        [InlineKeyboardButton(text="Память переносится в swap-файл операционной системой", callback_data="q3_wrong")]
+    ]
+)
+
+q4 = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [InlineKeyboardButton(text="Марс", callback_data="q4_correct")],
+        [InlineKeyboardButton(text="Луна", callback_data="q4_wrong")],
+        [InlineKeyboardButton(text="Венера", callback_data="q4_wrong")]
+    ]
+)
+
+q5 = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [InlineKeyboardButton(text="Java", callback_data="q5_wrong")],
+        [InlineKeyboardButton(text="Python", callback_data="q5_correct")],
+        [InlineKeyboardButton(text="Word", callback_data="q5_wrong")]
+    ]
+)
+
+@dp.message(Command("start"))
+async def start(message: Message):
+
+    await message.answer(
+        "Кто хочет стать миллионером?\n\nКак вас зовут?",
+
+    )
+@dp.message(F.text)
+async def age_question(message: Message):
+
+    if message.text.isalpha():
+
+        name = message.text
+
+        await message.answer(
+            f"Хорошо тогда перейдем к вопросам {name}\n\nВопрос 1:\nсамый лучший задачник для програмирования?",reply_markup = q1
+        )
+
+@dp.callback_query(F.data == "q1_correct")
+async def q1_correct(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Правильно!\n\nВопрос 2:\nКакой язык программирования самый популярный?",
+        reply_markup=q2
+    )
+
+    await callback.answer()
+
+@dp.callback_query(F.data == "q1_wrong")
+async def q1_wrong(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Неправильно!"
+    )
+
+    await callback.answer()
+
+
+
+@dp.callback_query(F.data == "q2_correct")
+async def q2_correct(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Верно!\n\nВопрос 3:\n Что происходит при утечке памяти (memory leak)?",
+        reply_markup=q3
+    )
+
+    await callback.answer()
+
+@dp.callback_query(F.data == "q2_wrong")
+async def q2_wrong(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Неправильно!"
+    )
+
+    await callback.answer()
+
+
+
+@dp.callback_query(F.data == "q3_correct")
+async def q3_correct(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Отлично!\n\nВопрос 4:\nКакая планета красная?",
+        reply_markup=q4
+    )
+
+    await callback.answer()
+
+@dp.callback_query(F.data == "q3_wrong")
+async def q3_wrong(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Неправильно!"
+    )
+
+    await callback.answer()
+
+
+@dp.callback_query(F.data == "q4_correct")
+async def q4_correct(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Супер!\n\nВопрос 5:\nКакой язык изучают для Telegram-ботов чаще всего?",
+        reply_markup=q5
+    )
+
+    await callback.answer()
+
+@dp.callback_query(F.data == "q4_wrong")
+async def q4_wrong(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Неправильно!"
+    )
+
+    await callback.answer()
+
+
+
+@dp.callback_query(F.data == "q5_correct")
+async def q5_correct(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "ПОЗДРАВЛЯЕМ!\nТы стал миллионером!"
+    )
+
+    await callback.answer()
+
+@dp.callback_query(F.data == "q5_wrong")
+async def q5_wrong(callback: CallbackQuery):
+
+    await callback.message.answer(
+        "Неправильно жаль что провалились один вопрос оставался чтобы быть миллионером!"
+    )
+
+    await callback.answer()
+
+
+async def main():
+    print("Бот запущен")
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+
+    asyncio.run(main())

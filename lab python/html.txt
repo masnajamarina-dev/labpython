@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тригонометрический калькулятор</title>
+</head>
+<body>
+  <h1>Тригонометрические функции</h1>
+  <p>Вычисление sin, cos, tan с заданной точностью</p>
+
+  <form action="" method="post">
+    <p>
+      <label for="func">Функция:</label><br>
+      <select id="func" name="func">
+        <option value="sin">sin</option>
+        <option value="cos">cos</option>
+        <option value="tan">tan</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="angle">Угол:</label><br>
+      <input type="text" id="angle" name="angle" placeholder="Например: 45" required>
+    </p>
+
+    <p>
+      <label>Единица измерения:</label><br>
+      <label>
+        <input type="radio" name="unit" value="degrees" checked>
+        Градусы
+      </label>
+      <label>
+        <input type="radio" name="unit" value="radians">
+        Радианы
+      </label>
+    </p>
+
+    <p>
+      <label for="precision">Знаков после запятой:</label><br>
+      <input type="number" id="precision" name="precision" value="4" min="0" max="15" required>
+    </p>
+
+    <p>
+      <input type="submit" value="Вычислить">
+    </p>
+  </form>
+
+  <h1>{{ ans }}</h1>
+</body>
+</html>
